@@ -71,13 +71,32 @@
         <div>
           <span data-icon="route"></span
           ><span
-            ><small>我們的旅行路線 · 提案</small
-            ><strong>京都 4 晚 <b>→</b> 大阪 3 晚</strong></span
+            ><small>我們的旅行路線 · 已定</small
+            ><strong>京都 3 晚 <b>→</b> 大阪 4 晚</strong></span
           >
         </div>
         <span class="status-tag"><span></span> 旅行計畫中</span>
       </div>
 
+      <section
+        class="page-width travel-facts"
+        id="travel-info"
+        aria-label="旅伴、航班與住宿資訊"
+      >
+        <details class="travel-disclosure">
+          <summary>
+            <span
+              ><strong>我們的 7 人旅行</strong
+              ><small>兩個家庭・4 段航班・京都 3 晚＋大阪 4 晚</small></span
+            ><span class="facts-expand">展開航班與住宿 <b>＋</b></span>
+          </summary>
+          <div id="travel-info-content"></div>
+        </details>
+        <p class="trip-priority">
+          <span data-icon="info"></span>
+          優先確認：京蘭南山晚到入住流程、多多家回程航班。詳情與查證來源請展開查看。
+        </p>
+      </section>
       <section
         class="section page-width"
         id="explore"
@@ -164,6 +183,14 @@
               <span data-icon="download"></span> 下載行事曆
             </button>
           </div>
+          <div class="day-controls">
+            <div
+              class="segmented"
+              id="family-filter"
+              aria-label="依家庭篩選行程"
+            ></div>
+            <span>行程為日本時間；航班另標當地時間</span>
+          </div>
           <div
             class="day-tabs"
             id="day-tabs"
@@ -173,7 +200,7 @@
           <div id="day-panel" role="tabpanel" tabindex="0"></div>
           <p class="proposal-note">
             <span data-icon="info"></span>
-            目前為行程提案；時間皆為日本時間（UTC+9），班機、住宿與預約尚待確認。
+            已定資訊與提案分別標示；行程採日本時間（UTC+9），航班為各機場當地時間。票券與班次以最終預約為準。
           </p>
         </div>
       </section>
@@ -217,7 +244,7 @@
           ><span class="eyebrow">A LITTLE REMINDER</span>
           <h3>留一點空白，<br />給意料之外的喜歡。</h3>
           <p>
-            航班與住宿確定後，再把集合地點、行李寄放與訂票期限補進來。我們的旅帖，也會跟著旅行慢慢長大。
+            航班與住宿地點已記錄。先確認京蘭南山晚到入住、分批抵達與多多家回程時刻，再慢慢挑選想去的地方。
           </p>
           <span class="note-signature">See you in Kansai.</span>
         </div>
@@ -227,7 +254,8 @@
         <details>
           <summary>關於這份旅帖與資料來源 <span>＋</span></summary>
           <p>
-            日期為已確認的旅行區間；住宿分配、景點、行程時段與路線皆為待討論提案。車程不含候車、步行與轉乘緩衝，實際時間請以出發時的官方資訊為準。地圖是插畫示意，導航請使用景點或路線詳情中的
+            旅伴、航班時刻、住宿與跨城交通方式依提供資訊記錄；多多家回程時刻另標待核對。4/28
+            為分組意向，其餘景點與具體遊玩時段仍為提案。車程不含候車、步行與轉乘緩衝，實際時間請以出發時的官方資訊為準。地圖是插畫示意，導航請使用景點或路線詳情中的
             Google Maps。
           </p>
           <p>
@@ -249,7 +277,9 @@
             >。參考資料查閱日：2026/12/15；2027 時刻與票價未確認。
           </p>
           <p>
-            照片來自 Unsplash：<a
+            互動手繪地圖由 AI
+            生成插畫搭配本站熱點與路線呈現，為非等比例示意。照片來自
+            Unsplash：<a
               href="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e"
               target="_blank"
               rel="noopener noreferrer"

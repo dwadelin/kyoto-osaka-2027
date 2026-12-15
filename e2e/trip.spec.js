@@ -11,17 +11,17 @@ test("interactive map opens destination dates and transport details", async ({
   );
   await page.getByRole("button", { name: "景點：伏見稻荷大社，第4天" }).click();
   await expect(page.locator("#map-detail")).toContainText("4/27");
-  await expect(page.locator("#map-detail")).toContainText("08:30–11:00");
+  await expect(page.locator("#map-detail")).toContainText("早上可選");
   await page
-    .getByRole("button", { name: "交通：京都站到大阪站，約 30 分鐘" })
+    .getByRole("button", { name: "交通：京都站到新大阪站，約 13–15 分鐘" })
     .focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#map-detail")).toContainText("JR 京都線・新快速");
+  await expect(page.locator("#map-detail")).toContainText("JR 東海道新幹線");
   await expect(page.locator("#map-detail a.button")).toHaveAttribute(
     "href",
     /travelmode=transit/,
   );
-  await expect(page.locator("#map-detail")).toContainText("4/28");
+  await expect(page.locator("#map-detail")).toContainText("4/27");
   expect(errors).toEqual([]);
 });
 
@@ -42,7 +42,7 @@ test("all eight day tabs work, routes open a dialog and keyboard navigation work
   await expect(page.locator('[data-day="1"]')).toBeFocused();
   await page.locator('#day-panel [data-route="haruka"]').click();
   await expect(page.locator("#route-dialog")).toBeVisible();
-  await expect(page.locator("#route-dialog")).toContainText("約 80 分鐘");
+  await expect(page.locator("#route-dialog")).toContainText("約 75–80 分鐘");
   await page.keyboard.press("Escape");
   await expect(page.locator("#route-dialog")).not.toBeVisible();
 });
@@ -126,4 +126,72 @@ test("phone map switches between overview and a horizontally scrollable enlargem
   await page.locator("#map-zoom").click();
   size = await dimensions();
   expect(size.content).toBeLessThanOrEqual(size.visible);
+});
+
+test("confirmed facts show both families, local flight times and the actual accommodations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator(".travel-disclosure > summary").click();
+  await expect(page.locator('[data-flight="mulan-outbound"]')).toContainText(
+    "13:35",
+  );
+  await expect(page.locator('[data-flight="mulan-outbound"]')).toContainText(
+    "台灣 UTC+8",
+  );
+  await expect(page.locator('[data-flight="mulan-outbound"]')).toContainText(
+    "日本 UTC+9",
+  );
+  await expect(page.locator('[data-flight="dodo-return"]')).toContainText(
+    "時刻待核對",
+  );
+  await expect(page.locator('[data-stay="kyoran"]')).toContainText("4/27");
+  await expect(page.locator('[data-stay="kyoran"]')).toContainText("晚到");
+  await expect(page.locator('[data-stay="eslead"]')).toContainText("5/1");
+  await expect(page.locator('[data-stay="eslead"] a').first()).toHaveAttribute(
+    "href",
+    "https://maps.app.goo.gl/ZaNuvv2fmm45gmmu6",
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    ),
+  ).toBe(false);
+});
+
+test("family filters separate the split-day plans and persist in shared links", async ({
+  page,
+}) => {
+  await page.goto("/?day=5");
+  await expect(page.locator("#day-panel")).toContainText(
+    "多多家 3 人・環球影城",
+  );
+  await expect(page.locator("#day-panel")).toContainText(
+    "木須龍木蘭家 4 人・海遊館",
+  );
+  await page.locator('[data-family="dodo"]').click();
+  await expect(page.locator("#day-panel .timeline")).toContainText(
+    "多多家 3 人・環球影城",
+  );
+  await expect(page.locator("#day-panel .timeline")).not.toContainText(
+    "木須龍木蘭家 4 人・海遊館",
+  );
+  await expect(page).toHaveURL(/family=dodo/);
+  await page.reload();
+  await expect(page.locator('[data-family="dodo"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.locator('[data-family="mulan"]').click();
+  await expect(page.locator("#day-panel .timeline")).toContainText(
+    "木須龍木蘭家 4 人・海遊館",
+  );
+  await expect(page.locator("#day-panel .timeline")).not.toContainText(
+    "多多家 3 人・環球影城",
+  );
+  await page
+    .locator('#day-panel .day-side [data-show-place="kaiyukan"]')
+    .click();
+  await expect(page.locator("#map-detail h3")).toHaveText("海遊館");
+  await expect(page.locator("#map-detail")).toContainText("官方購票資訊");
 });

@@ -61,7 +61,7 @@ export function makeCalendar(days) {
     `DTEND;VALUE=DATE:${compact(nextDate(day.date))}`,
     `SUMMARY:${escape(`京都大阪 Day ${i + 1}｜${day.title}`)}`,
     `LOCATION:${escape(day.region)}`,
-    `DESCRIPTION:${escape(`行程提案（日本時間，非預約）\n${day.events.map((event) => `${event.time} ${event.title}：${event.text}`).join("\n")}`)}`,
+    `DESCRIPTION:${escape(`已提供資訊與行程提案（行程為日本時間，航班採各機場當地時間；非預約憑證）\n${day.events.map((event) => `${event.time} ${event.title}：${event.text}`).join("\n")}`)}`,
     "STATUS:TENTATIVE",
     "END:VEVENT",
   ]);

@@ -19,6 +19,18 @@ http
       const pathname = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
+      const publicPath =
+        pathname === "/" ||
+        pathname === "/index.html" ||
+        pathname.startsWith("/src/") ||
+        pathname.startsWith("/public/");
+      if (
+        !publicPath ||
+        pathname.split("/").some((segment) => segment.startsWith("."))
+      ) {
+        res.writeHead(403).end("Forbidden");
+        return;
+      }
       let path = resolve(root, `.${pathname}`);
       if (path !== root && !path.startsWith(root + sep)) {
         res.writeHead(403).end("Forbidden");

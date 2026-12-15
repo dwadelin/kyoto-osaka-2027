@@ -1,4 +1,12 @@
-import { places, routes, days, checklist } from "./data.js";
+import {
+  places,
+  routes,
+  days,
+  checklist,
+  families,
+  flights,
+  stays,
+} from "./data.js";
 import { renderMap } from "./map.js";
 import {
   formatDate,
@@ -38,6 +46,11 @@ document.querySelectorAll("[data-icon]").forEach((el) => {
 const $ = (selector) => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 let selectedDay = readDay(location.search, days.length);
+let selectedFamily = families.some(
+  (family) => family.id === params.get("family"),
+)
+  ? params.get("family")
+  : "all";
 let selectedPlace =
   places.find((place) => place.id === params.get("spot"))?.id || "gion";
 let selectedRoute =
@@ -69,6 +82,8 @@ function toast(message) {
 function updateURL() {
   const url = new URL(location.href);
   url.searchParams.set("day", String(selectedDay));
+  if (selectedFamily === "all") url.searchParams.delete("family");
+  else url.searchParams.set("family", selectedFamily);
   url.searchParams.delete("spot");
   url.searchParams.delete("route");
   url.searchParams.set(
@@ -76,6 +91,52 @@ function updateURL() {
     selectedRoute || selectedPlace,
   );
   history.replaceState(null, "", url);
+}
+
+const familyName = (id) =>
+  families.find((family) => family.id === id)?.name || "全體旅伴";
+const statusName = (status) =>
+  ({
+    confirmed: "已定安排",
+    intent: "分組意向",
+    review: "待核對",
+    suggested: "交通建議",
+  })[status] || "行程提案";
+const visibleEvents = (day) =>
+  day.events.filter(
+    (event) =>
+      selectedFamily === "all" ||
+      !event.family ||
+      event.family === selectedFamily,
+  );
+
+function renderTravelInfo() {
+  $("#travel-info-content").innerHTML = `<div class="family-grid">${families
+    .map(
+      (family) => `
+    <article class="family-card family-${family.id}"><div class="family-card-heading"><h3>${family.name}</h3><span>${family.members.length} 人同行</span></div>
+    <p class="family-members">${family.members.join("・")}</p>
+    ${flights
+      .filter((flight) => flight.family === family.id)
+      .map(
+        (flight) =>
+          `<div class="flight-row ${flight.needsReview ? "flight-review" : ""}" data-flight="${flight.id}"><div class="flight-row-heading"><span>${flight.direction === "outbound" ? "去程" : "回程"} ${formatDate(flight.date)}</span><span>${flight.needsReview ? "時刻待核對" : "已提供時刻"}</span></div><div class="flight-airports"><span><strong>${flight.departure}</strong><b>${flight.from}</b><small>${flight.fromName}・${flight.departureZone}</small></span><span class="flight-arrow">→</span><span><strong>${flight.arrival}</strong><b>${flight.to}</b><small>${flight.toName}・${flight.arrivalZone}</small></span></div><p>${flight.note}${flight.reference ? ` <a class="flight-reference" href="${flight.reference}" target="_blank" rel="noopener noreferrer">查閱公開班表 ↗</a>` : ""}</p></div>`,
+      )
+      .join("")}
+    </article>`,
+    )
+    .join("")}</div>
+    <p class="flight-time-note">航班為各機場當地時間：台灣 UTC+8、日本 UTC+9。未以時間相近的公開航班代替電子機票；航空公司、編號、航廈與行李額度待核對。</p>
+    <div class="stay-grid">${stays.map((stay) => `<article class="stay-card" data-stay="${stay.id}"><span class="eyebrow">${stay.region === "kyoto" ? "KYOTO · 3 NIGHTS" : "OSAKA · 4 NIGHTS"}</span><h3>${stay.name}</h3><p class="stay-dates">${formatDate(stay.checkIn)} 入住 → ${formatDate(stay.checkOut)} 退房</p><p>${stay.address}</p><p>${stay.access}</p><p class="stay-hours">${stay.hours}</p><ul>${stay.notes.map((note) => `<li>${note}</li>`).join("")}</ul>${stay.office ? `<p class="stay-office">辦理入住的事務所：${stay.office}</p>` : ""}<div class="stay-links"><a href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">開啟提供的住宿地圖 ↗</a><a href="${stay.source}" target="_blank" rel="noopener noreferrer">住宿官方資訊 ↗</a>${stay.guide ? `<a href="${stay.guide}" target="_blank" rel="noopener noreferrer">入住通用指南 ↗</a>` : ""}</div></article>`).join("")}</div>`;
+}
+
+function renderFamilyFilter() {
+  $("#family-filter").innerHTML = [{ id: "all", name: "全部旅伴" }, ...families]
+    .map(
+      (family) =>
+        `<button data-family="${family.id}" class="${selectedFamily === family.id ? "selected" : ""}" aria-pressed="${selectedFamily === family.id}">${family.name}</button>`,
+    )
+    .join("");
 }
 
 function selectPlace(id, update = true) {
@@ -87,13 +148,20 @@ function selectPlace(id, update = true) {
     setRegion("all", false);
   $("#map-detail").innerHTML = `
     <div class="detail-visual ${place.image ? "has-photo" : ""}">${place.image ? `<img src="./public/images/${place.image}" alt="${place.name}的旅行風景" loading="lazy">` : `<svg viewBox="0 0 240 145" aria-hidden="true"><circle cx="120" cy="80" r="64" fill="#e0e5cc"/><use href="#art-${place.symbol}" x="68" y="20" width="104" height="104"/></svg>`}<span class="detail-region">${place.region === "kyoto" ? "京都 KYOTO" : "大阪 OSAKA"}</span><span class="detail-number">DAY ${String(place.day).padStart(2, "0")}</span></div>
-    <div class="detail-body"><span class="eyebrow">${place.en}</span><h3>${place.name}</h3><p class="detail-subtitle">${place.subtitle}</p><div class="detail-meta"><div>${icon("calendar")}<span>${formatDate(days[place.day - 1].date)}<small>行程提案</small></span></div><div>${icon("clock")}<span>${place.time}<small>${place.duration}</small></span></div></div><p class="detail-description">${place.description}</p><div class="booking-status">${icon("info")}<span>${place.booking}</span></div><div class="detail-actions"><a class="button button-primary" href="${mapURL(place.query)}" target="_blank" rel="noopener noreferrer">在地圖中開啟 ${icon("external")}</a><button class="text-button" data-goto-day="${place.day}">看這天的行程 ${icon("arrow")}</button></div><a class="detail-source" href="${place.source}" target="_blank" rel="noopener noreferrer">官方景點資訊 ↗</a></div>`;
+    <div class="detail-body"><span class="eyebrow">${place.en}</span><h3>${place.name}</h3><p class="detail-subtitle">${place.subtitle}</p><div class="detail-meta"><div>${icon("calendar")}<span>${formatDate(days[place.day - 1].date)}<small>${statusName(place.status)}</small></span></div><div>${icon("clock")}<span>${place.time}<small>${place.duration}</small></span></div></div><p class="detail-description">${place.description}</p><div class="booking-status">${icon("info")}<span>${place.booking}</span></div>${
+      place.stay
+        ? `<div class="place-stay-notes">${stays
+            .find((stay) => stay.id === place.stay)
+            .notes.map((note) => `<p>${note}</p>`)
+            .join("")}</div>`
+        : ""
+    }${place.tips ? `<ul class="place-tips">${place.tips.map((tip) => `<li>${tip}</li>`).join("")}</ul><div class="place-reference-links"><a href="${place.ticketSource}" target="_blank" rel="noopener noreferrer">官方購票資訊 ↗</a>${place.extraSource ? `<a href="${place.extraSource}" target="_blank" rel="noopener noreferrer">區域整理券說明 ↗</a>` : ""}</div>` : ""}${place.route ? `<button class="inline-link place-route-link" data-route="${place.route}">查看前往這裡的交通 ${icon("arrow")}</button>` : ""}<div class="detail-actions"><a class="button button-primary" href="${place.mapUrl || mapURL(place.query)}" target="_blank" rel="noopener noreferrer">在地圖中開啟 ${icon("external")}</a><button class="text-button" data-goto-day="${place.day}">看這天的行程 ${icon("arrow")}</button></div><a class="detail-source" href="${place.source}" target="_blank" rel="noopener noreferrer">官方景點資訊 ↗</a></div>`;
   markMapSelection();
   if (update) updateURL();
 }
 
 function routeContent(route, isDialog = false) {
-  return `<div class="route-detail-body"><span class="route-kicker ${route.color}">${icon("train")} ${route.line}</span><h3 ${isDialog ? 'id="route-dialog-title"' : ""}>${route.name}</h3><div class="route-stations"><strong>${route.from}</strong><span>↓ <em>${route.duration}</em></span><strong>${route.to}</strong></div><div class="route-date">${icon("calendar")} ${formatDate(days[route.day - 1].date)} · Day ${route.day}<br><span>${route.time} · 日本時間</span></div><ol class="route-steps">${route.steps.map((step) => `<li>${step}</li>`).join("")}</ol><p class="route-note">${icon("info")}${route.note}</p><a class="button button-primary" href="${directionsURL(route.queryFrom, route.queryTo)}" target="_blank" rel="noopener noreferrer">查詢實際交通 ${icon("external")}</a><a class="detail-source" href="${route.source}" target="_blank" rel="noopener noreferrer">官方交通資訊 ↗</a></div>`;
+  return `<div class="route-detail-body"><span class="route-kicker ${route.color}">${icon("train")} ${route.line}</span><h3 ${isDialog ? 'id="route-dialog-title"' : ""}>${route.name}</h3><p class="route-status">${statusName(route.status)}${route.family ? `・${familyName(route.family)}` : ""} · 班次／票券另確認</p><div class="route-stations"><strong>${route.from}</strong><span>↓ <em>${route.duration}</em></span><strong>${route.to}</strong></div><div class="route-date">${icon("calendar")} ${formatDate(days[route.day - 1].date)} · Day ${route.day}<br><span>${route.time} · 日本時間</span></div><ol class="route-steps">${route.steps.map((step) => `<li>${step}</li>`).join("")}</ol><p class="route-note">${icon("info")}${route.note}</p><a class="button button-primary" href="${directionsURL(route.queryFrom, route.queryTo)}" target="_blank" rel="noopener noreferrer">查詢實際交通 ${icon("external")}</a><a class="detail-source" href="${route.source}" target="_blank" rel="noopener noreferrer">官方交通資訊 ↗</a></div>`;
 }
 
 function selectRoute(id, modal = false, update = true) {
@@ -155,10 +223,22 @@ function renderDayTabs() {
 
 function renderDay() {
   renderDayTabs();
+  renderFamilyFilter();
   const day = days[selectedDay - 1];
   $("#day-panel").setAttribute("aria-labelledby", `day-tab-${selectedDay}`);
-  $("#day-panel").innerHTML =
-    `<div class="day-intro"><div><span class="day-region">${icon("pin")}${day.region}</span><h3>${day.title}</h3><p>${day.theme}</p></div><div class="day-count"><span>${String(selectedDay).padStart(2, "0")}</span> / 08</div></div><div class="day-content"><div class="timeline">${day.events.map((event, i) => `<div class="timeline-row"><span class="timeline-time">${event.time}</span><span class="timeline-dot ${event.route ? "is-transit" : ""}">${icon(event.route ? "train" : i === 0 && selectedDay === 1 ? "sun" : "pin")}</span><div class="timeline-content"><h4>${event.title}</h4><p>${event.text}</p>${event.route ? `<button class="inline-link" data-route="${event.route}">查看交通指引 ${icon("arrow")}</button>` : event.place ? `<button class="inline-link" data-show-place="${event.place}">在插畫地圖看看 ${icon("arrow")}</button>` : ""}</div></div>`).join("")}</div><div class="day-side"><div class="rain-card"><span>${icon("cloud")} 雨天也有好安排</span><p>${day.rain}</p></div><div class="day-side-note">${icon("info")}<p>所有時段為安排提案，尚非已預約行程。交通出發點會依最終住宿調整。</p></div><button class="text-button" data-show-place="${day.place}">看看這天的目的地 ${icon("arrow")}</button></div></div>`;
+  const events = visibleEvents(day);
+  $("#day-panel").innerHTML = `
+    <div class="day-intro"><div><span class="day-region">${icon("pin")}${day.region}</span><h3>${day.title}</h3><p>${day.theme}</p></div><div class="day-count"><span>${String(selectedDay).padStart(2, "0")}</span> / 08</div></div>
+    ${day.split ? `<div class="split-day-banner">${icon("route")} 分組日・${selectedFamily === "all" ? "多多家去環球影城／木須龍木蘭家去海遊館" : familyName(selectedFamily) + "的行程"}</div>` : ""}
+    <div class="day-content"><div class="timeline">${events
+      .map(
+        (event, i) => `
+      <div class="timeline-row"><span class="timeline-time">${event.time}</span><span class="timeline-dot ${event.route ? "is-transit" : ""}">${icon(event.route ? "train" : event.flight ? "sun" : "pin")}</span>
+      <div class="timeline-content"><div class="event-labels">${event.family ? `<span class="family-tag ${event.family}">${familyName(event.family)}</span>` : ""}<span class="event-status ${event.status || "proposal"}">${event.flight && event.status === "confirmed" ? "已提供時刻" : statusName(event.status)}</span></div><h4>${event.title}</h4><p>${event.text}</p>
+      ${event.route ? `<button class="inline-link" data-route="${event.route}">查看交通指引 ${icon("arrow")}</button>` : event.place ? `<button class="inline-link" data-show-place="${event.place}">在插畫地圖看看 ${icon("arrow")}</button>` : ""}</div></div>`,
+      )
+      .join("")}</div>
+    <div class="day-side"><div class="rain-card"><span>${icon("cloud")} 雨天也有好安排</span><p>${day.rain}</p></div><div class="day-side-note">${icon("info")}<p>${day.notice || "景點與遊玩時段為提案；住宿與跨城交通已另標已定安排，尚不代表票券或班次已預約。"}</p></div><button class="text-button" data-show-place="${day.split && selectedFamily === "mulan" ? "kaiyukan" : day.place}">看看這天的目的地 ${icon("arrow")}</button></div></div>`;
 }
 
 function setDay(number, focus = false) {
@@ -208,12 +288,19 @@ else selectPlace(selectedPlace, false);
 renderDay();
 renderTransport();
 renderChecklist();
+renderTravelInfo();
 
 document.addEventListener("click", (event) => {
   const target = event.target.closest(
     "button, a, [data-map-place], [data-map-route]",
   );
   if (!target) return;
+  if (target.dataset.family) {
+    selectedFamily = target.dataset.family;
+    renderDay();
+    updateURL();
+    $(`[data-family="${selectedFamily}"]`).focus();
+  }
   if (target.dataset.region) setRegion(target.dataset.region);
   if (target.dataset.mapPlace || target.dataset.quickPlace) {
     selectPlace(target.dataset.mapPlace || target.dataset.quickPlace);
@@ -303,7 +390,14 @@ $("#copy-link").addEventListener("click", async () => {
 
 $("#download-calendar").addEventListener("click", () => {
   const url = URL.createObjectURL(
-    new Blob([makeCalendar(days)], { type: "text/calendar;charset=utf-8" }),
+    new Blob(
+      [
+        makeCalendar(
+          days.map((day) => ({ ...day, events: visibleEvents(day) })),
+        ),
+      ],
+      { type: "text/calendar;charset=utf-8" },
+    ),
   );
   const link = document.createElement("a");
   link.href = url;
@@ -312,7 +406,7 @@ $("#download-calendar").addEventListener("click", () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast("已下載 8 天行程提案，可匯入行事曆");
+  toast("已下載目前家庭篩選的 8 天行程，可匯入行事曆");
 });
 
 document.querySelectorAll("dialog").forEach((dialog) =>

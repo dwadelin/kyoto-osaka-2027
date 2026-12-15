@@ -2842,3 +2842,564 @@ dialog > small {
     white-space: nowrap;
   }
 }
+
+/* Confirmed travel facts and family-specific plans. */
+.travel-facts {
+  padding-top: 22px;
+}
+.travel-disclosure {
+  border: 1px solid #dfe4d5;
+  border-radius: 7px;
+  background: #f3f4eb;
+  overflow: hidden;
+}
+.travel-disclosure > summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 23px;
+  cursor: pointer;
+}
+.travel-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.travel-disclosure summary strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.travel-disclosure summary small {
+  margin-left: 18px;
+  font-size: 11px;
+  color: #7d8d71;
+}
+.facts-expand {
+  font-size: 11px;
+  color: #708669;
+  white-space: nowrap;
+}
+.facts-expand b {
+  font-size: 19px;
+  font-weight: 400;
+  margin-left: 10px;
+}
+.travel-disclosure[open] > summary {
+  border-bottom: 1px solid #dfe4d5;
+}
+#travel-info-content {
+  padding: 24px;
+  background: #fffdf7;
+}
+.family-grid,
+.stay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.family-card {
+  border: 1px solid #e4ddcb;
+  border-radius: 6px;
+  padding: 22px;
+  background: #fcf9f0;
+}
+.family-mulan {
+  background: #f4f8f4;
+  border-color: #dae4dc;
+}
+.family-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.family-card-heading h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.family-card-heading > span {
+  font-size: 10px;
+  color: #8b977c;
+}
+.family-members {
+  color: #8c947f;
+  font-size: 11px;
+  margin-top: 7px;
+  margin-bottom: 20px;
+}
+.flight-row {
+  border-top: 1px solid #e4e5d7;
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.flight-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  font-size: 10px;
+  color: #6d8264;
+}
+.flight-row-heading > span:last-child {
+  font-size: 8px;
+  background: #e9eee0;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+.flight-review .flight-row-heading > span:last-child {
+  background: #f4e5cf;
+  color: #9e6f42;
+}
+.flight-airports {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-top: 9px;
+}
+.flight-airports > span {
+  display: flex;
+  flex-direction: column;
+}
+.flight-airports strong {
+  font:
+    28px Georgia,
+    serif;
+  color: #375849;
+}
+.flight-airports b {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+.flight-airports small {
+  font-size: 9px;
+  color: #8b9780;
+  margin-top: 2px;
+}
+.flight-airports .flight-arrow {
+  font-size: 22px;
+  color: #9fae93;
+  padding-bottom: 15px;
+}
+.flight-row > p {
+  color: #8d957f;
+  font-size: 10px;
+  margin-top: 10px;
+  line-height: 1.8;
+}
+.flight-time-note {
+  font-size: 10px;
+  color: #89957e;
+  line-height: 1.9;
+  padding: 14px 0 25px;
+}
+.stay-card {
+  border: 1px solid #e1e5d7;
+  border-radius: 6px;
+  padding: 23px;
+  min-width: 0;
+}
+.stay-card .eyebrow {
+  font-size: 8px;
+  margin-bottom: 8px;
+}
+.stay-card h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.7;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.stay-card > p {
+  margin-top: 9px;
+  font-size: 11px;
+  color: #88937d;
+  line-height: 1.9;
+}
+.stay-card .stay-dates {
+  color: #506d4d;
+  font-size: 12px;
+}
+.stay-card .stay-hours {
+  padding: 10px 13px;
+  border-radius: 4px;
+  background: #f2f3e8;
+  font-size: 10px;
+}
+.stay-card ul,
+.place-tips {
+  padding-left: 17px;
+  color: #87917c;
+  font-size: 10px;
+  line-height: 1.9;
+}
+.stay-card li,
+.place-tips li {
+  margin-bottom: 7px;
+}
+.stay-card .stay-office {
+  color: #a17f52;
+  font-size: 10px;
+}
+.stay-links,
+.place-reference-links {
+  display: flex;
+  gap: 7px 16px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.stay-links a,
+.place-reference-links a {
+  font-size: 10px;
+  color: #688761;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trip-priority {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  padding-top: 10px;
+  font-size: 10px;
+  color: #a28b65;
+}
+.trip-priority .icon {
+  width: 13px;
+  height: 17px;
+}
+.day-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.day-controls > span {
+  color: #8e9a81;
+  font-size: 10px;
+}
+.event-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.event-status,
+.family-tag {
+  display: inline-block;
+  font-size: 8px;
+  line-height: 1.5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #99a18c;
+  background: #f0f2e9;
+}
+.event-status.confirmed {
+  background: #e7eddf;
+  color: #6b855d;
+}
+.event-status.intent {
+  background: #efebdf;
+  color: #a18b65;
+}
+.event-status.review {
+  background: #f6e8d7;
+  color: #a97f4c;
+}
+.family-tag.dodo {
+  background: #f3e5d6;
+  color: #a87d55;
+}
+.family-tag.mulan {
+  background: #e5eee8;
+  color: #6e9285;
+}
+.timeline-time {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.timeline-row {
+  min-height: 124px;
+}
+.split-day-banner {
+  padding: 11px 15px;
+  background: #edf0e2;
+  color: #7a8b67;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 20px;
+  border-radius: 4px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.split-day-banner .icon {
+  width: 17px;
+  height: 20px;
+}
+.place-stay-notes {
+  margin-top: 13px;
+  padding: 12px;
+  background: #f2f3e9;
+  border-radius: 4px;
+}
+.place-stay-notes p {
+  color: #8c957f;
+  font-size: 10px;
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+.place-stay-notes p:last-child {
+  margin-bottom: 0;
+}
+.place-route-link {
+  margin-top: 10px;
+}
+.route-status {
+  font-size: 9px;
+  color: #8da07d;
+  margin: -8px 0 15px;
+}
+@media (max-width: 900px) {
+  .travel-disclosure summary small {
+    display: block;
+    margin: 5px 0 0;
+  }
+  .travel-disclosure > summary {
+    padding: 16px 20px;
+  }
+  .family-grid,
+  .stay-grid {
+    gap: 15px;
+  }
+  .family-card {
+    padding: 18px;
+  }
+  .family-card-heading h3 {
+    font-size: 18px;
+  }
+  .stay-card {
+    padding: 20px;
+  }
+  .stay-card h3 {
+    font-size: 18px;
+  }
+  .detail-card > .route-detail-body .route-status {
+    grid-column: 1/-1;
+  }
+  .detail-card > .route-detail-body .route-stations {
+    grid-row: 4;
+  }
+  .detail-card > .route-detail-body .route-date {
+    grid-row: 5;
+  }
+  .detail-card > .route-detail-body .route-steps {
+    grid-row: 4/6;
+  }
+}
+@media (max-width: 600px) {
+  .travel-facts {
+    padding-top: 15px;
+  }
+  .travel-disclosure > summary {
+    padding: 14px;
+    gap: 10px;
+  }
+  .travel-disclosure summary strong {
+    font-size: 15px;
+  }
+  .travel-disclosure summary small {
+    font-size: 8px;
+    line-height: 1.8;
+  }
+  .facts-expand {
+    font-size: 8px;
+  }
+  .facts-expand b {
+    margin-left: 3px;
+    font-size: 15px;
+  }
+  #travel-info-content {
+    padding: 14px;
+  }
+  .family-grid,
+  .stay-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .family-card {
+    padding: 18px;
+  }
+  .family-card-heading h3 {
+    font-size: 20px;
+  }
+  .family-card-heading > span {
+    font-size: 9px;
+  }
+  .family-members {
+    font-size: 10px;
+  }
+  .flight-airports strong {
+    font-size: 27px;
+  }
+  .flight-airports small {
+    font-size: 8px;
+  }
+  .flight-row > p {
+    font-size: 9px;
+  }
+  .flight-time-note {
+    font-size: 9px;
+    padding: 13px 0 20px;
+  }
+  .stay-card {
+    padding: 18px;
+  }
+  .stay-card h3 {
+    font-size: 19px;
+  }
+  .stay-card > p {
+    font-size: 10px;
+  }
+  .stay-links {
+    gap: 9px 15px;
+  }
+  .stay-links a {
+    font-size: 9px;
+  }
+  .trip-priority {
+    font-size: 8px;
+    line-height: 1.9;
+  }
+  .trip-priority .icon {
+    width: 12px;
+    height: 15px;
+  }
+  .day-controls {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .day-controls > span {
+    font-size: 8px;
+  }
+  #family-filter {
+    width: 100%;
+  }
+  #family-filter button {
+    flex: 1;
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+  .event-status,
+  .family-tag {
+    font-size: 7px;
+    padding: 2px 5px;
+  }
+  .timeline-row {
+    min-height: 135px;
+  }
+  .split-day-banner {
+    font-size: 9px;
+    padding: 11px 12px;
+  }
+  .detail-card > .route-detail-body {
+    display: block;
+  }
+}
+
+/* Painted artwork stays separate from the accessible, clickable SVG overlay. */
+.painted-map {
+  max-height: none;
+}
+.painted-place-hit {
+  fill: transparent;
+  stroke: transparent;
+}
+.painted-map .place-halo {
+  fill: #fffbed2b;
+  stroke: #fff9e0;
+  stroke-width: 2;
+}
+.painted-map .place-name {
+  font-size: 13px;
+  stroke-width: 0;
+  fill: #385848;
+}
+.painted-name-paper {
+  fill: #fff9e6ed;
+  stroke: #c9caa880;
+  stroke-width: 1;
+}
+.painted-map .map-place.is-selected .painted-name-paper {
+  fill: #254f46f0;
+  stroke: #fff9e4;
+}
+.painted-map .map-place.is-selected .place-name {
+  fill: #fff9e4;
+}
+.painted-map .map-place:hover .painted-name-paper,
+.painted-map .map-place:focus-visible .painted-name-paper {
+  stroke: #a56f43;
+  stroke-width: 2;
+}
+.painted-map .route-paper {
+  fill: none;
+  stroke: #fff9e0cc;
+  stroke-width: 7;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.painted-map .route-visible {
+  stroke-width: 2.5;
+  stroke-dasharray: 4 6;
+  stroke: #768d67;
+}
+.painted-map .route-blue .route-visible {
+  stroke: #558583;
+}
+.painted-map .route-orange .route-visible {
+  stroke: #b27847;
+}
+.painted-map .map-route:hover .route-visible,
+.painted-map .map-route:focus-visible .route-visible,
+.painted-map .map-route.is-selected .route-visible {
+  stroke-width: 5;
+  stroke-dasharray: 6 6;
+}
+.painted-city-label text {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  fill: #415b45;
+  paint-order: stroke;
+  stroke: #fff8df;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.painted-route-label rect {
+  fill: #fffae7ed;
+}
+.painted-route-label text {
+  font-size: 10px;
+  fill: #64774f;
+}
+.painted-signature {
+  font:
+    italic 20px Georgia,
+    serif;
+  fill: #a1a282;
+}
+.flight-reference {
+  color: #738d68;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
