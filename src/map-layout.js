@@ -38,8 +38,8 @@ export function layoutMapLabels(places, families) {
       id: "city-kyoto",
       kind: "city",
       text: "京 都",
-      x: 650,
-      y: 53,
+      x: 680,
+      y: 50,
       width: 94,
       height: 38,
     },
@@ -47,8 +47,8 @@ export function layoutMapLabels(places, families) {
       id: "city-osaka",
       kind: "city",
       text: "大 阪",
-      x: 360,
-      y: 327,
+      x: 314,
+      y: 456,
       width: 94,
       height: 38,
     },
@@ -57,8 +57,8 @@ export function layoutMapLabels(places, families) {
       kind: "route",
       target: "kyoto-osaka",
       text: "東海道新幹線 · 約 13–15 分",
-      x: 440,
-      y: 215,
+      x: 545,
+      y: 262,
       width: 196,
       height: 27,
     },
@@ -67,8 +67,8 @@ export function layoutMapLabels(places, families) {
       kind: "route",
       target: "haruka",
       text: "HARUKA · 約 75–80 分",
-      x: 108,
-      y: 471,
+      x: 560,
+      y: 330,
       width: 170,
       height: 27,
     },
@@ -76,7 +76,9 @@ export function layoutMapLabels(places, families) {
 
   for (const family of families) {
     if (!family.portrait) continue;
-    const { labelX, labelY } = family.portrait;
+    const { labelX, labelY, scale = 1 } = family.portrait;
+    const nameHeight = 25 * scale;
+    const childrenHeight = 18 * scale;
     labels.push(
       {
         id: `family-${family.id}`,
@@ -85,8 +87,9 @@ export function layoutMapLabels(places, families) {
         text: `${family.name} · ${family.members.length} 人`,
         x: labelX,
         y: labelY,
-        width: family.id === "dodo" ? 140 : 188,
-        height: 25,
+        width: (family.id === "dodo" ? 140 : 188) * scale,
+        height: nameHeight,
+        scale,
       },
       {
         id: `children-${family.id}`,
@@ -96,9 +99,10 @@ export function layoutMapLabels(places, families) {
           .map((child) => `${child.name} ${child.ageLabel}`)
           .join("・"),
         x: labelX,
-        y: labelY + 31,
-        width: family.id === "dodo" ? 100 : 240,
-        height: 18,
+        y: labelY + nameHeight / 2 + LABEL_GAP + 0.5 + childrenHeight / 2,
+        width: (family.id === "dodo" ? 100 : 240) * scale,
+        height: childrenHeight,
+        scale,
       },
     );
   }

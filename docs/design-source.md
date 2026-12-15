@@ -2,7 +2,7 @@
 
 依照使用者指定，將 [yclamd/ko](https://github.com/yclamd/ko) 與其[公開網站](https://yclamd.github.io/ko/)的設計移植至本 repo。
 
-- 現行插畫來源版本：[ec82f8cd49c17c7341419e26b695bf646493baa1](https://github.com/yclamd/ko/commit/ec82f8cd49c17c7341419e26b695bf646493baa1)
+- 現行插畫來源版本：[fab637df9a29b23915ef1e3a42e6fa21f9691df8](https://github.com/yclamd/ko/commit/fab637df9a29b23915ef1e3a42e6fa21f9691df8)
 - 首次整體移植版本：[2fd6c140ba1d08555ec5ee45dd057b8c82e0dd7f](https://github.com/yclamd/ko/commit/2fd6c140ba1d08555ec5ee45dd057b8c82e0dd7f)
 - 移植日期：2026-12-15
 - 移植檔案：`index.html`、`src/map-art.js`、`src/map.js`、`src/app.js`、`src/style.css`、`src/data.js`，以及對應的地圖色彩測試。
@@ -17,3 +17,5 @@
 ## 插畫後續同步
 
 2026-12-15 再次依使用者指定同步至 `ec82f8cd49c17c7341419e26b695bf646493baa1`。來源差異僅有 `src/map-art.js`：更新爸爸與男孩的瀏海、媽媽的馬尾與頭髮前後圖層。此檔直接取自上游，其他網站程式及旅遊資料沒有修改。
+
+2026-12-15 再次同步至 `fab637df9a29b23915ef1e3a42e6fa21f9691df8`。完整複製這次上游變更的 `src/map-art.js`、`src/data.js`、`src/map-layout.js`、`src/map.js`、`src/style.css`，涵蓋市區與田野配置、河川與道路銜接、景點與路線座標、人物縮放及標籤位置。資料檔修改僅涉及地圖座標、路徑及人物插畫配置，航班、住宿與行程資訊維持原內容。
