@@ -1,4 +1,5 @@
-import { places, routes } from "./data.js";
+import { places, routes, families } from "./data.js";
+import { layoutMapLabels } from "./map-layout.js";
 
 const art = `
 <symbol id="art-tree" viewBox="0 0 40 60"><path d="M20 36v21" stroke="#8e795b" stroke-width="4"/><path d="M20 3C5 14 1 35 8 40c5 5 20 5 25-1C40 31 32 10 20 3" fill="#8eae85"/><path d="M20 14v27" stroke="#6d9066" stroke-width="2"/></symbol>
@@ -18,26 +19,29 @@ const extraArt = `
 <symbol id="art-park" viewBox="0 0 100 100"><circle cx="49" cy="47" r="28" fill="#b8d8cb" stroke="#6b978b" stroke-width="2"/><ellipse cx="49" cy="47" rx="13" ry="28" fill="none" stroke="#6b978b" stroke-width="2"/><path d="M21 46h56M27 31h44M27 62h44" stroke="#6b978b" stroke-width="2"/><path d="M48 75v13M29 90h40" stroke="#8f9778" stroke-width="4"/><path d="M5 78q14-41 28 0T75 78q8-30 20-10" fill="none" stroke="#ca9171" stroke-width="3"/></symbol>
 <symbol id="art-aquarium" viewBox="0 0 100 100"><path d="M12 42h77v47H12z" fill="#99b7ad" stroke="#65867b" stroke-width="2"/><path d="M8 40 51 20l42 20" fill="#b5cdc1"/><path d="M24 65q12-22 31-10l13-6 3 12-9 4q-14 12-38 0z" fill="#648e8d"/><path d="M44 60 37 51l12 6" fill="#648e8d"/><circle cx="29" cy="61" r="1.5" fill="#d2e5d8"/><path d="M18 80q13-9 26 0t25 0t17 0" stroke="#d6e7dc" fill="none" stroke-width="3"/></symbol>`;
 
+function renderLabel(label) {
+  const action =
+    label.kind === "place"
+      ? `data-map-place="${label.target}"`
+      : label.kind === "route"
+        ? `data-map-route="${label.target}"`
+        : label.target
+          ? `data-map-family="${label.target}"`
+          : "";
+  return `<g class="map-label label-${label.kind}${label.kind === "place" ? " map-place-label" : ""}" data-label-id="${label.id}" transform="translate(${label.x} ${label.y})" ${action} aria-hidden="true">
+    <rect class="map-label-box" x="${-label.width / 2}" y="${-label.height / 2}" width="${label.width}" height="${label.height}" rx="${label.kind === "city" ? 8 : 9}"/>
+    <text class="map-label-text${label.kind === "place" ? " place-name" : ""}" text-anchor="middle" dominant-baseline="central">${label.text}</text>
+  </g>`;
+}
+
 export function renderMap() {
-  return `<svg class="illustration painted-map" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="京都大阪水彩插畫景點與交通示意圖">
+  const labels = layoutMapLabels(places, families);
+  return `<svg class="illustration painted-map" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="京都大阪水彩插畫地圖，含兩家共七位旅伴、景點與交通">
   <defs>${art}${extraArt}</defs>
-  <image href="./public/images/kansai-watercolor-v1.jpg" x="0" y="0" width="900" height="700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"/>
-  <g class="painted-city-label"><text x="650" y="63" text-anchor="middle">京 都</text><text x="360" y="330" text-anchor="middle">大 阪</text></g>
-  ${routes.map((route) => `<g class="map-route route-${route.color}" data-map-route="${route.id}" role="button" tabindex="0" aria-label="交通：${route.from}到${route.to}，${route.duration}"><path d="${route.path}" class="route-hit"/><path d="${route.path}" class="route-paper"/><path d="${route.path}" class="route-visible"/></g>`).join("")}
-  <g class="painted-route-label" pointer-events="none" aria-hidden="true" transform="translate(443 166)"><rect x="-85" y="-16" width="170" height="23" rx="11"/><text text-anchor="middle" y="0">東海道新幹線 · 約 13–15 分</text></g>
-  ${places
-    .map((place) => {
-      const label = place.mapName || place.name;
-      const labelWidth = Math.max(70, label.length * 13 + 18);
-      return `<g class="map-place" data-map-place="${place.id}" data-map-region="${place.region}" role="button" tabindex="0" aria-label="景點：${place.name}，第${place.day}天" transform="translate(${place.x} ${place.y})">
-      <rect x="-52" y="-48" width="104" height="100" rx="12" class="painted-place-hit"/>
-      <circle class="place-halo" cx="0" cy="-5" r="48"/>
-      <g class="day-pin"><circle cx="35" cy="-34" r="12" fill="#c17852" stroke="#fffae9" stroke-width="3"/><text x="35" y="-30" text-anchor="middle" font-size="10" fill="white">${place.day}</text></g>
-      <rect class="painted-name-paper" x="${-labelWidth / 2}" y="43" width="${labelWidth}" height="25" rx="9"/>
-      <text class="place-name" x="0" y="60" text-anchor="middle">${label}</text>
-    </g>`;
-    })
-    .join("")}
-  <text class="painted-signature" x="640" y="650" text-anchor="middle">A little adventure, a lot of memories.</text>
+  <image href="./public/images/kansai-watercolor-v3.jpg" x="0" y="0" width="900" height="700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"/>
+  <g class="map-routes-layer">${routes.map((route) => `<g class="map-route route-${route.color}" data-map-route="${route.id}" role="button" tabindex="0" aria-label="交通：${route.from}到${route.to}，${route.duration}"><path d="${route.path}" class="route-hit"/><path d="${route.path}" class="route-paper"/><path d="${route.path}" class="route-visible"/></g>`).join("")}</g>
+  <g class="map-markers-layer">${places.map((place) => `<g class="map-place" data-map-place="${place.id}" data-map-region="${place.region}" role="button" tabindex="0" aria-label="景點：${place.name}，第${place.day}天" transform="translate(${place.x} ${place.y})"><rect x="-52" y="-48" width="104" height="100" rx="12" class="painted-place-hit"/><circle class="place-halo" cx="0" cy="-5" r="48"/><g class="day-pin" aria-hidden="true"><circle cx="35" cy="-34" r="12" fill="#c17852" stroke="#fffae9" stroke-width="3"/><text x="35" y="-30" text-anchor="middle" font-size="10" fill="white">${place.day}</text></g></g>`).join("")}</g>
+  <g class="map-families-layer">${families.map((family) => `<g class="map-family" data-map-family="${family.id}" role="button" tabindex="0" aria-label="旅伴：${family.name}，${family.members.length}人，${family.children.map((child) => `${child.name}是${child.ageLabel}${child.gender}`).join("，")}，查看旅伴資訊" transform="translate(${family.portrait.x} ${family.portrait.y})"><rect class="family-portrait-hit" x="${-family.portrait.width / 2}" y="${-family.portrait.height / 2}" width="${family.portrait.width}" height="${family.portrait.height}" rx="13"/></g>`).join("")}</g>
+  <g class="map-labels-layer">${labels.map(renderLabel).join("")}</g>
   </svg>`;
 }

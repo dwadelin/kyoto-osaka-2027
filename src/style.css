@@ -3403,3 +3403,178 @@ dialog > small {
   text-underline-offset: 2px;
   white-space: nowrap;
 }
+
+/* Every caption is laid out together and painted after the route layer. */
+.map-label {
+  cursor: default;
+}
+.map-place-label,
+.label-route,
+.label-family,
+.label-children {
+  cursor: pointer;
+}
+.map-label-box {
+  fill: #fff9eb;
+  stroke: #d3c9a8;
+  stroke-width: 0.8;
+}
+.map-label-text {
+  font: 500 13px var(--sans);
+  fill: #385848;
+}
+.label-route .map-label-text {
+  font-size: 11px;
+}
+.label-route .map-label-box {
+  fill: #faf3df;
+}
+.label-city .map-label-text {
+  font: 600 22px var(--serif);
+  letter-spacing: 5px;
+}
+.label-city .map-label-box {
+  fill: #fff9ebed;
+  stroke: none;
+}
+.label-family .map-label-text {
+  font: 600 12px var(--serif);
+}
+.label-family .map-label-box {
+  fill: #f7edd9;
+}
+.label-children .map-label-text {
+  font-size: 10px;
+  fill: #7b856a;
+}
+.label-children .map-label-box {
+  fill: #fff9eb;
+  stroke: none;
+}
+.map-place-label.is-selected .map-label-box {
+  fill: var(--green);
+  stroke: #fff9e4;
+}
+.map-place-label.is-selected .place-name {
+  fill: #fff9e4;
+}
+.map-place-label:hover .map-label-box {
+  stroke: #a56f43;
+  stroke-width: 2;
+}
+.family-portrait-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+}
+.map-family {
+  cursor: pointer;
+  outline: none;
+}
+.map-family:hover .family-portrait-hit,
+.map-family:focus-visible .family-portrait-hit {
+  stroke: #a78b60;
+  stroke-dasharray: 5 5;
+  fill: #fff9eb18;
+}
+
+/* Real destination and vehicle photography, with source attribution. */
+.photo-credit {
+  display: block;
+  color: #879277;
+  font-size: 8px;
+  line-height: 1.7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+}
+.detail-body > .photo-credit {
+  margin: -7px 0 15px;
+}
+.route-photo {
+  margin: -28px -24px 7px;
+  overflow: hidden;
+}
+.route-photo img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.route-photo figcaption {
+  font-size: 9px;
+  line-height: 1.8;
+  background: #edf0e4;
+  color: #77896b;
+  padding: 8px 16px;
+}
+.route-photo + .photo-credit {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.detail-card > .route-detail-body {
+  display: block;
+}
+.stay-photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.stay-card > .photo-credit {
+  margin-bottom: 15px;
+}
+.photo-credits-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 30px;
+}
+.photo-credits-list strong {
+  font-size: 10px;
+  color: #7b8b70;
+  font-weight: 500;
+}
+.photo-credits-list .photo-credit {
+  margin-top: 3px;
+  margin-bottom: 0;
+}
+#route-dialog .route-photo {
+  margin: -24px -23px 8px;
+}
+#route-dialog .route-photo img {
+  height: 205px;
+}
+@media (max-width: 900px) {
+  .detail-card > .route-detail-body .route-photo {
+    margin: -25px -25px 8px;
+  }
+  .detail-card > .route-detail-body .route-photo img {
+    height: 230px;
+  }
+}
+@media (max-width: 600px) {
+  .detail-body > .photo-credit {
+    font-size: 8px;
+    margin-top: -7px;
+  }
+  .route-photo img,
+  .detail-card > .route-detail-body .route-photo img {
+    height: 185px;
+  }
+  .stay-photo {
+    height: 170px;
+  }
+  .photo-credits-list {
+    grid-template-columns: 1fr;
+  }
+  #route-dialog .route-photo {
+    margin: -21px -15px 8px;
+  }
+  #route-dialog .route-photo img {
+    height: 180px;
+  }
+}

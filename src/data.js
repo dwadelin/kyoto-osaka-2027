@@ -12,12 +12,49 @@ export const families = [
     name: "多多家",
     members: ["多多", "多多爸", "多多媽"],
     color: "orange",
+    children: [
+      {
+        name: "多多",
+        gender: "男生",
+        ageLabel: "4歲",
+      },
+    ],
+    portrait: {
+      x: 565,
+      y: 550,
+      width: 200,
+      height: 195,
+      labelX: 565,
+      labelY: 650,
+      glasses: false,
+    },
   },
   {
     id: "mulan",
     name: "木須龍木蘭家",
     members: ["木須龍", "木蘭", "爸爸", "媽媽"],
     color: "blue",
+    children: [
+      {
+        name: "木須龍",
+        gender: "男生",
+        ageLabel: "2歲半",
+      },
+      {
+        name: "木蘭",
+        gender: "女生",
+        ageLabel: "1歲2個月",
+      },
+    ],
+    portrait: {
+      x: 780,
+      y: 550,
+      width: 216,
+      height: 195,
+      labelX: 755,
+      labelY: 650,
+      glasses: true,
+    },
   },
 ];
 
@@ -152,6 +189,15 @@ export const places = [
     source:
       "https://kyoto.travel/en/getting-around/comfortable-access-to-saga-arashiyama/",
     route: "sagano",
+    image: "photos/arashiyama.jpg",
+    imageAlt: "Arashiyama",
+    imageCredit: {
+      author: "lumoplank",
+      license: "CC0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Arashiyama,_Part_II_-_Arashiyama7534.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
   {
     id: "gion",
@@ -164,7 +210,7 @@ export const places = [
     day: 2,
     time: "14:00–18:00",
     duration: "約 4 小時，彈性散步",
-    image: "kyoto-hero.jpg",
+    image: "photos/gion.jpg",
     subtitle: "在小巷裡，遇見京都的日常。",
     description:
       "從二年坂、三年坂走向八坂神社，再到祇園一帶散步。沿途挑一間喜歡的店，留時間給咖啡與小點心。",
@@ -173,6 +219,14 @@ export const places = [
     query: "八坂神社 京都",
     source: "https://kyoto.travel/en/",
     route: null,
+    imageAlt: "Gion",
+    imageCredit: {
+      author: "663highland",
+      license: "CC BY 2.5",
+      source:
+        "https://commons.wikimedia.org/wiki/File:150124_Gion_Kyoto_Japan01s3.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5",
+    },
   },
   {
     id: "kiyomizu",
@@ -185,7 +239,7 @@ export const places = [
     day: 2,
     time: "09:00–11:00",
     duration: "約 2 小時",
-    image: "kyoto-hero.jpg",
+    image: "photos/kiyomizu.jpg",
     subtitle: "把古都風景，收進眼底。",
     description:
       "早上先到清水寺，慢慢看木造舞臺與山邊景色。接著步行到東山街區，把午後留給老街。",
@@ -194,6 +248,13 @@ export const places = [
     query: "清水寺 京都",
     source: "https://www.kiyomizudera.or.jp/en/",
     route: null,
+    imageAlt: "Kiyomizu-dera",
+    imageCredit: {
+      author: "Jordy Meow",
+      license: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    },
   },
   {
     id: "kyoto-station",
@@ -215,6 +276,14 @@ export const places = [
     source: "https://kyoto.travel/en/",
     route: "haruka",
     status: "confirmed",
+    image: "photos/kyoto-station.jpg",
+    imageAlt: "Kyōto Station",
+    imageCredit: {
+      author: "MaedaAkihiko",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Kyoto-STA_Central.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
   {
     id: "inari",
@@ -227,7 +296,7 @@ export const places = [
     day: 4,
     time: "4/27 早上可選・依退房與車次調整",
     duration: "短程參拜提案，不排登頂",
-    image: "kyoto-street.jpg",
+    image: "photos/inari.jpg",
     subtitle: "跟著朱紅鳥居，一步步向前。",
     description:
       "4/27 是京都退房與大阪移動日；若全員體力、行李安排與車次允許，可短程參拜，時間緊時直接略過。當天不再安排京都晚餐或留宿。",
@@ -236,6 +305,14 @@ export const places = [
     query: "伏見稲荷大社",
     source: "https://inari.jp/en/access/",
     route: "inari-rail",
+    imageAlt: "Fushimi Inari-taisha",
+    imageCredit: {
+      author: "Basile Morin",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "umeda",
@@ -256,6 +333,15 @@ export const places = [
     query: "梅田 大阪",
     source: "https://osaka-info.jp/",
     route: null,
+    image: "photos/umeda.jpg",
+    imageAlt: "Umeda",
+    imageCredit: {
+      author: "Zairon",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Osaka_Umeda_Sky_Building_Panoramablick_05.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "castle",
@@ -276,6 +362,15 @@ export const places = [
     query: "大阪城公園",
     source: "https://www.osakacastle.net/",
     route: null,
+    image: "photos/castle.jpg",
+    imageAlt: "Osaka Castle",
+    imageCredit: {
+      author: "663highland",
+      license: "CC BY 2.5",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.5",
+    },
   },
   {
     id: "dotonbori",
@@ -296,6 +391,15 @@ export const places = [
     query: "道頓堀 大阪",
     source: "https://www.osaka-info.jp/spot/dotonbori/",
     route: null,
+    image: "photos/dotonbori.jpg",
+    imageAlt: "Dōtonbori",
+    imageCredit: {
+      author: "Type specimen",
+      license: "CC BY-SA 3.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    },
   },
   {
     id: "shinsekai",
@@ -308,7 +412,7 @@ export const places = [
     day: 7,
     time: "10:00–14:00",
     duration: "約 4 小時，含午餐",
-    image: "osaka-night.jpg",
+    image: "photos/shinsekai.jpg",
     subtitle: "老派的可愛，是大阪的另一面。",
     description:
       "散步新世界街區，看看通天閣、找間串炸店。下午留作自由時間，補買伴手禮或重訪喜歡的地方。",
@@ -317,6 +421,14 @@ export const places = [
     query: "通天閣 大阪",
     source: "https://osaka-info.jp/",
     route: null,
+    imageAlt: "Tsūtenkaku",
+    imageCredit: {
+      author: "Sakai Yayoi",
+      license: "CC0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:New_Tsutenkaku,_Osaka.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
   {
     id: "airport",
@@ -338,6 +450,15 @@ export const places = [
     source: "https://www.kansai-airport.or.jp/tw/",
     route: null,
     status: "confirmed",
+    image: "photos/airport.jpg",
+    imageAlt: "Kansai International Airport",
+    imageCredit: {
+      author: "Ankou1192",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "shin-osaka",
@@ -359,6 +480,15 @@ export const places = [
     source: "https://global.jr-central.co.jp/en/",
     route: "kyoto-osaka",
     status: "confirmed",
+    image: "photos/shin-osaka.jpg",
+    imageAlt: "Shin-Ōsaka Station",
+    imageCredit: {
+      author: "Ibamoto",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:IBA-Shinosaka-panoramic-view-2020.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "kyoran",
@@ -381,6 +511,14 @@ export const places = [
     route: null,
     stay: "kyoran",
     status: "confirmed",
+    image: "photos/kyoran.jpg",
+    imageAlt: "京蘭南山・官方室內實景",
+    imageCredit: {
+      author: "京蘭",
+      license: "住宿方官方照片",
+      source: "https://kyoran.airhost.co/ja/houses/652035",
+      licenseUrl: "https://kyoran.airhost.co/ja/houses/652035",
+    },
   },
   {
     id: "eslead",
@@ -404,6 +542,14 @@ export const places = [
     route: "hotel-metro",
     stay: "eslead",
     status: "confirmed",
+    image: "photos/eslead.jpg",
+    imageAlt: "ESLEAD HOTEL Namba Daikokucho・本館外觀",
+    imageCredit: {
+      author: "ESLEAD HOTEL",
+      license: "住宿方官方照片",
+      source: "https://www.eslead-hotel.com/en/daikoku/",
+      licenseUrl: "https://www.eslead-hotel.com/en/daikoku/",
+    },
   },
   {
     id: "usj",
@@ -433,6 +579,15 @@ export const places = [
     ],
     ticketSource: "https://www.usj.co.jp/web/ja/jp/tickets/lineup",
     extraSource: "https://www.usj.co.jp/web/ja/jp/enjoy/numbered-ticket",
+    image: "photos/usj.jpg",
+    imageAlt: "Universal Studios Japan",
+    imageCredit: {
+      author: "Leeyj0401",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "kaiyukan",
@@ -461,6 +616,14 @@ export const places = [
       "與多多家分開遊玩，晚間集合地點和時間仍待討論。",
     ],
     ticketSource: "https://www.kaiyukan.com/info/ticket/kaiyukan/",
+    image: "photos/kaiyukan.jpg",
+    imageAlt: "Osaka Aquarium Kaiyukan",
+    imageCredit: {
+      author: "Sakai Yayoi",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Kaiy%C5%ABkan.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
 ];
 
@@ -487,6 +650,15 @@ export const routes = [
     source:
       "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/",
     status: "confirmed",
+    image: "photos/haruka-train.jpg",
+    imageAlt: "HARUKA 關空特急列車・車型實景參考",
+    imageCredit: {
+      author: "Rsa",
+      license: "CC BY-SA 3.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:JRW_281_Haruka_201200913.jpg",
+      licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/",
+    },
   },
   {
     id: "sagano",
@@ -509,6 +681,14 @@ export const routes = [
     queryTo: "嵯峨嵐山駅",
     source:
       "https://kyoto.travel/en/getting-around/comfortable-access-to-saga-arashiyama/",
+    image: "photos/kyoto-station.jpg",
+    imageAlt: "京都車站・嵯峨野線出發站",
+    imageCredit: {
+      author: "MaedaAkihiko",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Kyoto-STA_Central.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
   {
     id: "inari-rail",
@@ -530,6 +710,14 @@ export const routes = [
     queryFrom: "京都駅",
     queryTo: "稲荷駅",
     source: "https://inari.jp/en/access/",
+    image: "photos/kyoto-station.jpg",
+    imageAlt: "京都車站・JR 奈良線出發站",
+    imageCredit: {
+      author: "MaedaAkihiko",
+      license: "CC0",
+      source: "https://commons.wikimedia.org/wiki/File:Kyoto-STA_Central.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
   {
     id: "kyoto-osaka",
@@ -552,6 +740,14 @@ export const routes = [
     queryTo: "新大阪駅",
     source: "https://global.jr-central.co.jp/en/",
     status: "confirmed",
+    image: "photos/shinkansen-train.jpg",
+    imageAlt: "N700 系新幹線・實際搭乘車型依所選車次為準",
+    imageCredit: {
+      author: "MaedaAkihiko",
+      license: "CC BY-SA 4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Series-N700A-F20.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "hotel-metro",
@@ -574,6 +770,15 @@ export const routes = [
     queryFrom: "新大阪駅",
     queryTo: "ESLEAD HOTEL Namba Daikokucho",
     source: "https://www.eslead-hotel.com/en/daikoku/",
+    image: "photos/shin-osaka.jpg",
+    imageAlt: "新大阪站・轉乘御堂筋線的起點",
+    imageCredit: {
+      author: "Ibamoto",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:IBA-Shinosaka-panoramic-view-2020.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "usj-rail",
@@ -597,6 +802,15 @@ export const routes = [
     queryFrom: "ESLEAD HOTEL Namba Daikokucho",
     queryTo: "ユニバーサル・スタジオ・ジャパン",
     source: "https://www.usj.co.jp/web/zh/tw/access/train",
+    image: "photos/universal-city-station.jpg",
+    imageAlt: "環球城站・環球影城最近車站",
+    imageCredit: {
+      author: "そらみみ",
+      license: "CC BY-SA 4.0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Universal_City_Station_20190201-2.jpg",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    },
   },
   {
     id: "aquarium-metro",
@@ -620,6 +834,15 @@ export const routes = [
     queryFrom: "ESLEAD HOTEL Namba Daikokucho",
     queryTo: "海遊館",
     source: "https://www.kaiyukan.com/info/access/",
+    image: "photos/osakako-station.jpg",
+    imageAlt: "大阪港站・前往海遊館的車站",
+    imageCredit: {
+      author: "小田急4000系ファン",
+      license: "CC0",
+      source:
+        "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E6%B8%AF%E9%A7%85%E3%83%9B%E3%83%BC%E3%83%A0.jpg",
+      licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    },
   },
   {
     id: "airport-return",
@@ -642,6 +865,14 @@ export const routes = [
     queryFrom: "ESLEAD HOTEL Namba Daikokucho",
     queryTo: "関西国際空港",
     source: "https://www.nankai.co.jp/en_railway/",
+    image: "photos/nankai-train.jpg",
+    imageAlt: "南海 Rapi:t 列車・候選機場交通車型",
+    imageCredit: {
+      author: "Kansai explorer(talk / Contributions) at the Japanese Wikipedia",
+      license: "CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Nankai50000Series01.jpg",
+      licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/",
+    },
   },
 ];
 

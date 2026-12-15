@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { places, routes } from "../src/data.js";
 
 test("interactive map opens destination dates and transport details", async ({
   page,
@@ -74,7 +75,7 @@ test("calendar downloads and page fits the viewport with a separately scrollable
     () => document.documentElement.scrollWidth > innerWidth,
   );
   expect(hasOverflow).toBe(false);
-  for (const image of await page.locator("img").all()) {
+  for (const image of await page.locator("img:visible").all()) {
     await expect(image).toHaveJSProperty("complete", true);
     expect(await image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
   }
@@ -148,10 +149,11 @@ test("confirmed facts show both families, local flight times and the actual acco
   await expect(page.locator('[data-stay="kyoran"]')).toContainText("4/27");
   await expect(page.locator('[data-stay="kyoran"]')).toContainText("晚到");
   await expect(page.locator('[data-stay="eslead"]')).toContainText("5/1");
-  await expect(page.locator('[data-stay="eslead"] a').first()).toHaveAttribute(
-    "href",
-    "https://maps.app.goo.gl/ZaNuvv2fmm45gmmu6",
-  );
+  await expect(
+    page
+      .locator('[data-stay="eslead"]')
+      .getByRole("link", { name: "開啟提供的住宿地圖" }),
+  ).toHaveAttribute("href", "https://maps.app.goo.gl/ZaNuvv2fmm45gmmu6");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth > innerWidth,
@@ -194,4 +196,115 @@ test("family filters separate the split-day plans and persist in shared links", 
     .click();
   await expect(page.locator("#map-detail h3")).toHaveText("海遊館");
   await expect(page.locator("#map-detail")).toContainText("官方購票資訊");
+});
+
+test("all rendered map names are legible, do not overlap and sit above the routes", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const checkLabels = async () => {
+    const problems = await page.locator(".painted-map").evaluate((svg) => {
+      const labels = [...svg.querySelectorAll(".map-label")];
+      const errors = [];
+      const intersects = (a, b) =>
+        a.left < b.right - 0.2 &&
+        a.right > b.left + 0.2 &&
+        a.top < b.bottom - 0.2 &&
+        a.bottom > b.top + 0.2;
+      for (let i = 0; i < labels.length; i++) {
+        const box = labels[i].querySelector("rect").getBoundingClientRect();
+        const text = labels[i].querySelector("text").getBoundingClientRect();
+        if (
+          text.left < box.left - 1 ||
+          text.right > box.right + 1 ||
+          text.top < box.top - 1 ||
+          text.bottom > box.bottom + 1
+        )
+          errors.push(`Text outside label: ${labels[i].dataset.labelId}`);
+        for (const other of labels.slice(i + 1)) {
+          if (
+            intersects(box, other.querySelector("rect").getBoundingClientRect())
+          )
+            errors.push(
+              `${labels[i].dataset.labelId} overlaps ${other.dataset.labelId}`,
+            );
+        }
+      }
+      const routes = svg.querySelector(".map-routes-layer");
+      const captions = svg.querySelector(".map-labels-layer");
+      if (
+        !(
+          routes.compareDocumentPosition(captions) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+        )
+      )
+        errors.push("Routes must be below captions");
+      return errors;
+    });
+    expect(problems).toEqual([]);
+  };
+  await expect(page.locator(".map-label")).toHaveCount(23);
+  await checkLabels();
+  if (testInfo.project.name === "mobile") {
+    await page.locator("#map-zoom").click();
+    await checkLabels();
+  }
+  await page.locator('.map-place-label[data-map-place="arashiyama"]').click();
+  await expect(page.locator("#map-detail h3")).toHaveText("嵐山");
+});
+
+test("both family portraits open the roster with the three children's ages", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".map-family")).toHaveCount(2);
+  await page.locator('.map-family[data-map-family="dodo"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".travel-disclosure")).toHaveAttribute("open", "");
+  await expect(page.locator(".family-dodo .family-members")).toContainText(
+    "多多（4歲男生）",
+  );
+  await expect(page.locator(".family-mulan .family-members")).toContainText(
+    "木須龍（2歲半男生）",
+  );
+  await expect(page.locator(".family-mulan .family-members")).toContainText(
+    "木蘭（1歲2個月女生）",
+  );
+});
+
+test("every destination and route displays its matching real photo", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const place of places) {
+    await page.locator(`[data-quick-place="${place.id}"]`).click();
+    const image = page.locator("#map-detail .detail-visual img");
+    await expect(image).toHaveAttribute(
+      "src",
+      `./public/images/${place.image}`,
+    );
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((image) => image.decode());
+    expect(await image.evaluate((image) => image.naturalWidth)).toBeGreaterThan(
+      0,
+    );
+    await expect(page.locator("#map-detail .photo-credit")).toHaveAttribute(
+      "href",
+      place.imageCredit.source,
+    );
+  }
+  for (const route of routes) {
+    await page.locator(`.transport-card[data-route="${route.id}"]`).click();
+    const image = page.locator("#route-dialog .route-photo img");
+    await expect(image).toHaveAttribute(
+      "src",
+      `./public/images/${route.image}`,
+    );
+    await image.evaluate((image) => image.decode());
+    expect(await image.evaluate((image) => image.naturalWidth)).toBeGreaterThan(
+      0,
+    );
+    await page.keyboard.press("Escape");
+  }
 });

@@ -110,12 +110,36 @@ const visibleEvents = (day) =>
       event.family === selectedFamily,
   );
 
+const escapeHTML = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        character
+      ],
+  );
+
+function photoCredit(credit) {
+  if (!credit) return "";
+  const text = `${credit.author} · ${credit.license}`;
+  return `<a class="photo-credit" href="${escapeHTML(credit.source)}" target="_blank" rel="noopener noreferrer" title="${escapeHTML(text)}">照片：${escapeHTML(text)} ↗</a>`;
+}
+
+function routePhoto(route) {
+  return `<figure class="route-photo"><a href="./public/images/${route.image}" target="_blank" rel="noopener noreferrer" aria-label="開啟交通實景照片"><img src="./public/images/${route.image}" alt="${escapeHTML(route.imageAlt)}" loading="lazy"></a><figcaption>${escapeHTML(route.imageAlt)}</figcaption></figure>${photoCredit(route.imageCredit)}`;
+}
+
 function renderTravelInfo() {
   $("#travel-info-content").innerHTML = `<div class="family-grid">${families
     .map(
       (family) => `
     <article class="family-card family-${family.id}"><div class="family-card-heading"><h3>${family.name}</h3><span>${family.members.length} 人同行</span></div>
-    <p class="family-members">${family.members.join("・")}</p>
+    <p class="family-members">${family.members
+      .map((name) => {
+        const child = family.children?.find((child) => child.name === name);
+        return child ? `${name}（${child.ageLabel}${child.gender}）` : name;
+      })
+      .join("・")}</p>
     ${flights
       .filter((flight) => flight.family === family.id)
       .map(
@@ -127,7 +151,7 @@ function renderTravelInfo() {
     )
     .join("")}</div>
     <p class="flight-time-note">航班為各機場當地時間：台灣 UTC+8、日本 UTC+9。未以時間相近的公開航班代替電子機票；航空公司、編號、航廈與行李額度待核對。</p>
-    <div class="stay-grid">${stays.map((stay) => `<article class="stay-card" data-stay="${stay.id}"><span class="eyebrow">${stay.region === "kyoto" ? "KYOTO · 3 NIGHTS" : "OSAKA · 4 NIGHTS"}</span><h3>${stay.name}</h3><p class="stay-dates">${formatDate(stay.checkIn)} 入住 → ${formatDate(stay.checkOut)} 退房</p><p>${stay.address}</p><p>${stay.access}</p><p class="stay-hours">${stay.hours}</p><ul>${stay.notes.map((note) => `<li>${note}</li>`).join("")}</ul>${stay.office ? `<p class="stay-office">辦理入住的事務所：${stay.office}</p>` : ""}<div class="stay-links"><a href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">開啟提供的住宿地圖 ↗</a><a href="${stay.source}" target="_blank" rel="noopener noreferrer">住宿官方資訊 ↗</a>${stay.guide ? `<a href="${stay.guide}" target="_blank" rel="noopener noreferrer">入住通用指南 ↗</a>` : ""}</div></article>`).join("")}</div>`;
+    <div class="stay-grid">${stays.map((stay) => `<article class="stay-card" data-stay="${stay.id}"><img class="stay-photo" src="./public/images/${places.find((place) => place.id === stay.id).image}" alt="${escapeHTML(stay.name)}住宿實景" loading="lazy">${photoCredit(places.find((place) => place.id === stay.id).imageCredit)}<span class="eyebrow">${stay.region === "kyoto" ? "KYOTO · 3 NIGHTS" : "OSAKA · 4 NIGHTS"}</span><h3>${stay.name}</h3><p class="stay-dates">${formatDate(stay.checkIn)} 入住 → ${formatDate(stay.checkOut)} 退房</p><p>${stay.address}</p><p>${stay.access}</p><p class="stay-hours">${stay.hours}</p><ul>${stay.notes.map((note) => `<li>${note}</li>`).join("")}</ul>${stay.office ? `<p class="stay-office">辦理入住的事務所：${stay.office}</p>` : ""}<div class="stay-links"><a href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">開啟提供的住宿地圖 ↗</a><a href="${stay.source}" target="_blank" rel="noopener noreferrer">住宿官方資訊 ↗</a>${stay.guide ? `<a href="${stay.guide}" target="_blank" rel="noopener noreferrer">入住通用指南 ↗</a>` : ""}</div></article>`).join("")}</div>`;
 }
 
 function renderFamilyFilter() {
@@ -147,8 +171,8 @@ function selectPlace(id, update = true) {
   if (currentRegion !== "all" && currentRegion !== place.region)
     setRegion("all", false);
   $("#map-detail").innerHTML = `
-    <div class="detail-visual ${place.image ? "has-photo" : ""}">${place.image ? `<img src="./public/images/${place.image}" alt="${place.name}的旅行風景" loading="lazy">` : `<svg viewBox="0 0 240 145" aria-hidden="true"><circle cx="120" cy="80" r="64" fill="#e0e5cc"/><use href="#art-${place.symbol}" x="68" y="20" width="104" height="104"/></svg>`}<span class="detail-region">${place.region === "kyoto" ? "京都 KYOTO" : "大阪 OSAKA"}</span><span class="detail-number">DAY ${String(place.day).padStart(2, "0")}</span></div>
-    <div class="detail-body"><span class="eyebrow">${place.en}</span><h3>${place.name}</h3><p class="detail-subtitle">${place.subtitle}</p><div class="detail-meta"><div>${icon("calendar")}<span>${formatDate(days[place.day - 1].date)}<small>${statusName(place.status)}</small></span></div><div>${icon("clock")}<span>${place.time}<small>${place.duration}</small></span></div></div><p class="detail-description">${place.description}</p><div class="booking-status">${icon("info")}<span>${place.booking}</span></div>${
+    <div class="detail-visual ${place.image ? "has-photo" : ""}">${place.image ? `<img src="./public/images/${place.image}" alt="${escapeHTML(place.imageAlt || place.name + "實景照片")}" loading="lazy">` : `<svg viewBox="0 0 240 145" aria-hidden="true"><circle cx="120" cy="80" r="64" fill="#e0e5cc"/><use href="#art-${place.symbol}" x="68" y="20" width="104" height="104"/></svg>`}<span class="detail-region">${place.region === "kyoto" ? "京都 KYOTO" : "大阪 OSAKA"}</span><span class="detail-number">DAY ${String(place.day).padStart(2, "0")}</span></div>
+    <div class="detail-body">${photoCredit(place.imageCredit)}<span class="eyebrow">${place.en}</span><h3>${place.name}</h3><p class="detail-subtitle">${place.subtitle}</p><div class="detail-meta"><div>${icon("calendar")}<span>${formatDate(days[place.day - 1].date)}<small>${statusName(place.status)}</small></span></div><div>${icon("clock")}<span>${place.time}<small>${place.duration}</small></span></div></div><p class="detail-description">${place.description}</p><div class="booking-status">${icon("info")}<span>${place.booking}</span></div>${
       place.stay
         ? `<div class="place-stay-notes">${stays
             .find((stay) => stay.id === place.stay)
@@ -161,7 +185,7 @@ function selectPlace(id, update = true) {
 }
 
 function routeContent(route, isDialog = false) {
-  return `<div class="route-detail-body"><span class="route-kicker ${route.color}">${icon("train")} ${route.line}</span><h3 ${isDialog ? 'id="route-dialog-title"' : ""}>${route.name}</h3><p class="route-status">${statusName(route.status)}${route.family ? `・${familyName(route.family)}` : ""} · 班次／票券另確認</p><div class="route-stations"><strong>${route.from}</strong><span>↓ <em>${route.duration}</em></span><strong>${route.to}</strong></div><div class="route-date">${icon("calendar")} ${formatDate(days[route.day - 1].date)} · Day ${route.day}<br><span>${route.time} · 日本時間</span></div><ol class="route-steps">${route.steps.map((step) => `<li>${step}</li>`).join("")}</ol><p class="route-note">${icon("info")}${route.note}</p><a class="button button-primary" href="${directionsURL(route.queryFrom, route.queryTo)}" target="_blank" rel="noopener noreferrer">查詢實際交通 ${icon("external")}</a><a class="detail-source" href="${route.source}" target="_blank" rel="noopener noreferrer">官方交通資訊 ↗</a></div>`;
+  return `<div class="route-detail-body">${routePhoto(route)}<span class="route-kicker ${route.color}">${icon("train")} ${route.line}</span><h3 ${isDialog ? 'id="route-dialog-title"' : ""}>${route.name}</h3><p class="route-status">${statusName(route.status)}${route.family ? `・${familyName(route.family)}` : ""} · 班次／票券另確認</p><div class="route-stations"><strong>${route.from}</strong><span>↓ <em>${route.duration}</em></span><strong>${route.to}</strong></div><div class="route-date">${icon("calendar")} ${formatDate(days[route.day - 1].date)} · Day ${route.day}<br><span>${route.time} · 日本時間</span></div><ol class="route-steps">${route.steps.map((step) => `<li>${step}</li>`).join("")}</ol><p class="route-note">${icon("info")}${route.note}</p><a class="button button-primary" href="${directionsURL(route.queryFrom, route.queryTo)}" target="_blank" rel="noopener noreferrer">查詢實際交通 ${icon("external")}</a><a class="detail-source" href="${route.source}" target="_blank" rel="noopener noreferrer">官方交通資訊 ↗</a></div>`;
 }
 
 function selectRoute(id, modal = false, update = true) {
@@ -202,6 +226,14 @@ function setRegion(region, choose = true) {
       "map-muted",
       region !== "all" && el.dataset.mapRegion !== region,
     );
+    document
+      .querySelector(
+        `.map-place-label[data-map-place="${el.dataset.mapPlace}"]`,
+      )
+      ?.classList.toggle(
+        "map-muted",
+        region !== "all" && el.dataset.mapRegion !== region,
+      );
   });
   const visiblePlaces = places.filter(
     (place) => region === "all" || place.region === region,
@@ -289,12 +321,25 @@ renderDay();
 renderTransport();
 renderChecklist();
 renderTravelInfo();
+const uniquePhotos = new Map(
+  [...places, ...routes].map((item) => [item.image, item]),
+);
+$("#photo-credits-list").innerHTML = [...uniquePhotos.values()]
+  .map(
+    (item) =>
+      `<li><strong>${escapeHTML(item.name)}</strong>${photoCredit(item.imageCredit)}</li>`,
+  )
+  .join("");
 
 document.addEventListener("click", (event) => {
   const target = event.target.closest(
-    "button, a, [data-map-place], [data-map-route]",
+    "button, a, [data-map-place], [data-map-route], [data-map-family]",
   );
   if (!target) return;
+  if (target.dataset.mapFamily) {
+    $(".travel-disclosure").open = true;
+    $("#travel-info").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   if (target.dataset.family) {
     selectedFamily = target.dataset.family;
     renderDay();
@@ -341,7 +386,9 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (
-    event.target.matches("[data-map-place], [data-map-route]") &&
+    event.target.matches(
+      "[data-map-place][role=button], [data-map-route][role=button], [data-map-family][role=button]",
+    ) &&
     ["Enter", " "].includes(event.key)
   ) {
     event.preventDefault();

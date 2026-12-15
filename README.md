@@ -23,7 +23,9 @@ npm run preview
 
 ## 已實作
 
-- 可點選的 SVG 京都大阪插畫地圖；景點圖示、城市篩選與景點清單。
+- 可點選的京都大阪水彩插畫地圖，加入兩家共 7 人與三位孩子的角色設定。
+- 23 個名稱標籤一起排版並檢查間距，景點／家庭名稱在交通線上層；手機總覽與放大模式皆適用。
+- 所有 15 個景點／車站／住宿與 8 條交通路線皆有對應實景照片，並列來源與作者／授權資訊。
 - 景點詳情：安排日期、日本時間、建議停留時間、預訂狀態、官方連結與 Google Maps。
 - 交通路線詳情：日期、起訖站、出發時段、參考車程、搭乘步驟與導航查詢。
 - 8 天行程切換、雨天備案、可下載的 `.ics` 行事曆。
@@ -46,7 +48,7 @@ npm run preview
 | `src/style.css`  | 視覺與響應式版面                               |
 | `public/images/` | 本機旅行照片，來源列於網站頁尾                 |
 
-地圖為非等比例插畫示意，實際移動請使用導航連結。字型會嘗試載入 Google Fonts，無法連線時使用系統字型；照片與插畫皆隨網站提供。新地圖以內建 image_gen 生成原創水彩手繪動畫感插畫，存於 `public/images/kansai-watercolor-v1.jpg`；完整生成提示詞見 `public/images/illustration-prompts.md`，可點擊熱點與交通線另外以 SVG 疊加。
+地圖為非等比例插畫示意，實際移動請使用導航連結。字型會嘗試載入 Google Fonts，無法連線時使用系統字型；照片與插畫皆隨網站提供。新地圖以內建 image_gen 生成原創水彩手繪動畫感插畫，存於 `public/images/kansai-watercolor-v3.jpg`；第一版提示詞見 `public/images/illustration-prompts.md`，加入家庭與綠意調整的實際編輯提示詞見 `public/images/illustration-revisions.md`，可點擊熱點與交通線另外以 SVG 疊加。
 
 ## 驗證
 
